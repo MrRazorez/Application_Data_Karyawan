@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Data Karyawan</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body class="bg-light">
+    <div class="container-fluid px-4 mt-4">
+        <div class="d-flex align-items-center mb-4">
+            <span class="fs-3 me-2">📋</span>
+            <h3 class="header-title mb-0">Aplikasi Data Pribadi</h3>
+        </div>
+
+        <div id="section-monitoring">
+            <div class="search-panel p-4 mb-3">
+                <div class="row g-3 align-items-center mb-2">
+                    <div class="col-sm-2">
+                        <label for="searchNik" class="col-form-label fw-bold">NIK</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control form-control-sm" id="searchNik">
+                    </div>
+                </div>
+
+                <div class="row g-3 align-items-center">
+                    <div class="col-sm-2">
+                        <label for="searchNama" class="col-form-label fw-bold">Nama</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control form-control-sm" id="searchNama">
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mb-3">
+                <button type="button" class="btn btn-primary px-4 shadow-sm" id="btn-search">Search</button>
+                <button type="button" class="btn btn-primary px-4 shadow-sm" id="btn-add-view">Add</button>
+            </div>
+
+            <div class="table-responsive bg-white shadow-sm rounded">
+                <table class="table table-bordered table-striped table-hover mb-0 w-100 align-middle">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th>No</th>
+                            <th>NIK</th>
+                            <th>Nama Lengkap</th>
+                            <th>Umur</th>
+                            <th>Tanggal Lahir</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Alamat</th>
+                            <th>Negara</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table-body-karyawan">
+                        <!--
+                        <tr class="text-center">
+                            <td>1</td>
+                            <td>1234567</td>
+                            <td>Suroso</td>
+                            <td>22</td>
+                            <td>04-Mei-2004</td>
+                            <td>Laki-Laki</td>
+                            <td>Jl. Mineral Town</td>
+                            <td>Wakanda</td>
+                            <td>
+                                <a href="#" class="btn-detail text-warning fw-bold text-decoration-none me-1">Detail</a>
+                                <a href="#" class="btn-edit text-primary fw-bold text-decoration-none me-1">Edit</a>
+                                <a href="#" class="btn-delete text-danger fw-bold text-decoration-none">Delete</a>
+                            </td>
+                        </tr>
+                        -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="section-form" style="display: none;">
+            <div class="card shadow-sm col-md-8 mx-auto">
+                <div class="card-header bg-white pt-3">
+                    <h5 class="fw-bold text-secondary" id="form-title"></h5>
+                </div>
+                <div class="card-body px-4 py-4">
+                    <form id="formKaryawan">
+                        <div class="mb-3">
+                            <label for="nikPrimary" class="form-label fw-bold">NIK</label>
+                            <input type="number" class="form-control" id="nikPrimary" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nama" class="form-label fw-bold">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="nama" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold d-block">Jenis Kelamin</label>
+                            <div class="form-check form-check-inline">
+                                <input type="radio" class="form-check-input" name="jenisKelamin" id="jkLaki" value="Laki-Laki" checked>
+                                <label class="form-check-input-label" for="jkLaki">Laki-Laki</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input type="radio" class="form-check-input" name="jenisKelamin" id="jkPerempuan" value="Perempuan">
+                                <label class="form-check-input-label" for="jkPerempuan">Perempuan</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tanggalLahir" class="form-label fw-bold">Tanggal Lahir</label>
+                            <input type="date" class="form-control" id="tanggalLahir">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="alamat" class="form-label fw-bold">Alamat</label>
+                            <textarea class="form-control" id="alamat" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="negara" class="form-label fw-bold">Negara</label>
+                            <select class="form-select" id="negara">
+                                <option value="" selected disabled>Pilih Negara</option>
+                                <option value="Indonesia">Indonesia</option>
+                                <option value="Malaysia">Malaysia</option>
+                                <option value="Singapura">Singapura</option>
+                                <option value="Filipina">Filipina</option>
+                                <option value="Thailand">Thailand</option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4" id="btn-submit-form"></button>
+                            <button type="button" class="btn btn-secondary px-4" id="btn-back">Kembali</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body p-4 text-center">
+                    <p class="fs-5 mb-4" id="delete-alert-text">Anda yakin menghapus data Lionel Messi?</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" id="btn-confirm-delete" class="btn btn-primary px-4">OK</button>
+                        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(() => {
+            const hitungUmur = (tanggalLahirStr) => {
+                if (!tanggalLahirStr) return '-';
+
+                let tanggalLahir = new Date(tanggalLahirStr);
+                let tanggalSekarang = new Date();
+
+                let umur = tanggalSekarang.getFullYear() - tanggalLahir.getFullYear();
+
+                let bulanSelisih = tanggalSekarang.getMonth() - tanggalLahir.getMonth();
+                let hariSelisih = tanggalSekarang.getDate() - tanggalLahir.getDate();
+
+                if (bulanSelisih < 0 || (bulanSelisih === 0 && hariSelisih < 0)) {
+                    umur--;
+                }
+
+                return umur;
+            }
+            const loadDataKaryawan = (nikPrimary = '', nama = '') => {
+                $.ajax({
+                    url: '/api/karyawan',
+                    type: 'GET',
+                    data: {
+                        nikPrimary  : nikPrimary,
+                        nama        : nama
+                    },
+                    success: (response) => {
+                        let rows = '';
+
+                        if (response.length == 0) {
+                            rows = `<tr><td colspan="9" class="text-center text-muted">Data tidak ditemukan</td></tr>`;
+                        } else {
+                            $.each(response, (index, karyawan) => {
+                                rows += `
+                                <tr>
+                                    <td class="text-center">${index + 1}</td>
+                                    <td>${karyawan.nikPrimary}</td>
+                                    <td>${karyawan.nama}</td>
+                                    <td class="text-center">${hitungUmur(karyawan.tanggalLahir)}</td>
+                                    <td class="text-center">${karyawan.tanggalLahir}</td>
+                                    <td>${karyawan.jenisKelamin}</td>
+                                    <td>${karyawan.alamat}</td>
+                                    <td>${karyawan.negara}</td>
+                                    <td class="text-center">
+                                        <a href="#" class="btn-detail text-warning fw-bold text-decoration-none me-2" onclick="detailKaryawan('${karyawan.nikPrimary}')">Detail</a>
+                                        <a href="#" class="btn-edit text-primary fw-bold text-decoration-none me-2" onclick="editKaryawan('${karyawan.nikPrimary}')">Edit</a>
+                                        <a href="#" class="btn-delete text-danger fw-bold text-decoration-none" onclick="deleteKaryawan('${karyawan.nikPrimary}', '${karyawan.nama}')">Delete</a>
+                                    </td>
+                                </tr>
+                                `;
+                            });
+                        }
+
+                        $('#table-body-karyawan').html(rows);
+                    },
+                    error: (xhr) => {
+                        console.error("Gagal memuat data: ", xhr.responseText);
+                    }
+                });
+            }
+
+            loadDataKaryawan();
+
+            $('#btn-search').click(() => {
+                let nik = $('#searchNik').val();
+                let nama = $('#searchNama').val();
+
+                loadDataKaryawan(nik, nama);
+            });
+
+            $('#btn-add-view').click(() => {
+                $('#form-title').text('Tambah Data Baru');
+                $('#btn-submit-form').text('Simpan').show();
+
+                $('#formKaryawan')[0].reset();
+                $('#formKaryawan input, #formKaryawan textarea, #formKaryawan select').prop('disabled', false);
+
+                $('#section-monitoring').hide();
+                $('#section-form').fadeIn();
+            });
+
+            $('#btn-back').click(() => {
+                $('#section-form').hide();
+                $('#section-monitoring').fadeIn();
+            });
+
+            $('#formKaryawan').submit((e) => {
+                e.preventDefault();
+
+                let title = $('#form-title').text();
+                let isTambahBaru = (title === 'Tambah Data Baru');
+                let methodType = isTambahBaru ? 'POST' : 'PUT';
+                let apiUrl = isTambahBaru ? '/api/karyawan' : '/api/karyawan/'+$('#nikPrimary').val();
+
+                let payload = {
+                    nikPrimary: $('#nikPrimary').val(),
+                    nama: $('#nama').val(),
+                    jenisKelamin: $('input[name="jenisKelamin"]:checked').val(),
+                    tanggalLahir: $('#tanggalLahir').val(),
+                    alamat: $('#alamat').val(),
+                    negara: $('#negara').val()
+                };
+
+                $.ajax({
+                    url: apiUrl,
+                    type: methodType,
+                    contentType: 'application/json',
+                    data: JSON.stringify(payload),
+                    success: function(response) {
+                        alert(isTambahBaru ? 'Data Berhasil Disimpan!' : 'Data Berhasil Diubah!');
+                        
+                        $('#btn-back').click();
+                        loadDataKaryawan();
+                    },
+                    error: (xhr) => {
+                        alert('Gagal memproses data: ' + xhr.responseText);
+                    }
+                });
+            });
+
+            let targetDelete = null;
+
+            window.detailKaryawan = (nikPrimary) => {
+                $.get('/api/karyawan/' + nikPrimary, (karyawan) => {
+                    $('#form-title').text('Edit Data Pribadi');
+                    
+                    $('#nikPrimary').val(karyawan.nikPrimary).prop('disabled', true);
+                    $('#nama').val(karyawan.nama).prop('disabled', true);
+                    if (karyawan.jenisKelamin === 'Laki-Laki') $('#jkLaki').prop('checked', true);
+                    else $('#jkPerempuan').prop('checked', true);
+                    $('input[name="jenisKelamin"]').prop('disabled', true);
+                    $('#tanggalLahir').val(karyawan.tanggalLahir).prop('disabled', true);
+                    $('#alamat').val(karyawan.alamat).prop('disabled', true);
+                    $('#negara').val(karyawan.negara).prop('disabled', true);
+
+                    $('#btn-submit-form').hide();
+                    $('#section-monitoring').hide();
+                    $('#section-form').fadeIn();
+                });
+            };
+
+            window.editKaryawan = (nikPrimary) => {
+                $.get('/api/karyawan/' + nikPrimary, (karyawan) => {
+                    $('#form-title').text('Edit Data Pribadi');
+                    
+                    $('#nikPrimary').val(karyawan.nikPrimary).prop('disabled', true);
+                    $('#nama').val(karyawan.nama).prop('disabled', false);
+                    if (karyawan.jenisKelamin === 'Laki-Laki') $('#jkLaki').prop('checked', true);
+                    else $('#jkPerempuan').prop('checked', true);
+                    $('input[name="jenisKelamin"]').prop('disabled', false);
+                    $('#tanggalLahir').val(karyawan.tanggalLahir).prop('disabled', false);
+                    $('#alamat').val(karyawan.alamat).prop('disabled', false);
+                    $('#negara').val(karyawan.negara).prop('disabled', false);
+
+                    $('#btn-submit-form').text('Ubah').show();
+                    $('#section-monitoring').hide();
+                    $('#section-form').fadeIn();
+                });
+            };
+
+            window.deleteKaryawan = (nikPrimary, nama) => {
+                targetDelete = nikPrimary;
+                $('#delete-alert-text').text(`Anda yakin menghapus data ${nama}?`);
+                $('#deleteModal').modal('show');
+            };
+
+            $('#btn-confirm-delete').click(function() {
+                if (targetDelete) {
+                    $.ajax({
+                        url: '/api/karyawan/' + targetDelete,
+                        type: 'DELETE',
+                        success: () => {
+                            $('#deleteModal').modal('hide');
+                            alert('Data berhasil dihapus!');
+                            loadDataKaryawan();
+                        },
+                        error: (xhr) => {
+                            alert('Gagal menghapus data: ' + xhr.responseText);
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
